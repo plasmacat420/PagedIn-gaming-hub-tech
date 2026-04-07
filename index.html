@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaming Hub</title>
+  <meta name="description" content="Game On"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+      --text:#e6edf3;--muted:#8b949e;--blue:#58a6ff;--blue-dim:rgba(88,166,255,.1);
+      --teal:#2dd4bf;--amber:#f59e0b;--green:#3fb950;
+      --mono:'SFMono-Regular','Consolas','Liberation Mono',Menlo,monospace;
+      --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      --serif:'Georgia','Times New Roman',serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+    /* ── HERO ── */
+    .hero{background:var(--surface);border-bottom:1px solid var(--border);padding:4rem 0 3.5rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 0%,rgba(45,212,191,.08) 0%,transparent 60%);pointer-events:none}
+    .hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 100%,rgba(88,166,255,.06) 0%,transparent 55%);pointer-events:none}
+    .hero-inner{max-width:760px;margin:0 auto;padding:0 2rem;position:relative}
+    .hero-badge{display:inline-block;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);color:var(--teal);font-size:.71rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .85rem;border-radius:999px;margin-bottom:1.25rem;font-family:var(--mono)}
+    .hero h1{font-size:2.9rem;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:.85rem;background:linear-gradient(135deg,#e6edf3 40%,var(--teal) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero .tagline{font-size:1.1rem;color:var(--muted);max-width:520px;margin:0 auto 2rem;line-height:1.7}
+    .hero-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem;list-style:none}
+    .hero-contact li{font-size:.79rem;color:var(--muted);font-family:var(--mono)}
+    .hero-contact a{color:var(--blue);text-decoration:none}
+    .hero-contact a:hover{text-decoration:underline}
+
+    /* ── HIGHLIGHTS ── */
+    .highlights{background:linear-gradient(90deg,rgba(45,212,191,.12),rgba(88,166,255,.12));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.75rem 0}
+    .highlights-inner{max-width:860px;margin:0 auto;padding:0 2rem;display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem}
+    .highlight-item{text-align:center}
+    .highlight-stat{font-size:2rem;font-weight:800;color:var(--teal);line-height:1}
+    .highlight-label{font-size:.72rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.35rem}
+
+    /* ── LAYOUT ── */
+    .page{max-width:860px;margin:0 auto;padding:3rem 2rem 4rem}
+
+    /* ── SECTION COMMON ── */
+    .sec-title{font-family:var(--mono);font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+    .sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* ── ABOUT ── */
+    .about-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:1.5rem 1.75rem;font-size:.935rem;color:#c9d1d9;line-height:1.85;margin-bottom:3rem}
+
+    /* ── SERVICES ── */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;margin-bottom:3rem}
+    .service-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.4rem;transition:border-color .2s,box-shadow .2s}
+    .service-card:hover{border-color:rgba(45,212,191,.35);box-shadow:0 0 24px rgba(45,212,191,.07)}
+    .service-icon{font-size:1.65rem;margin-bottom:.75rem;display:block}
+    .service-name{font-weight:700;font-size:.975rem;color:var(--text);margin-bottom:.45rem}
+    .service-desc{font-size:.845rem;color:var(--muted);line-height:1.7}
+
+    /* ── TEAM ── */
+    .team-grid{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+    .team-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;display:flex;align-items:center;gap:1rem;min-width:180px;transition:border-color .15s}
+    .team-card:hover{border-color:rgba(88,166,255,.3)}
+    .team-avatar{width:44px;height:44px;border-radius:50%;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:var(--blue);flex-shrink:0;border:1px solid rgba(88,166,255,.25)}
+    .team-name{font-weight:700;font-size:.9rem;color:var(--text)}
+    .team-role{font-size:.76rem;color:var(--muted);font-family:var(--mono)}
+
+    /* ── CONTACT ── */
+    .contact-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+    .contact-cta h2{font-size:1.55rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+    .contact-cta p{color:var(--muted);font-size:.9rem}
+    .contact-details{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+    .contact-details li{display:flex;align-items:center;gap:.65rem;font-size:.855rem;color:var(--muted);font-family:var(--mono)}
+    .contact-details a{color:var(--blue);text-decoration:none}
+    .contact-details a:hover{text-decoration:underline}
+
+    /* ── FOOTER ── */
+    footer{text-align:center;padding:1.25rem;background:var(--surface);border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:3rem}
+    footer a{color:var(--blue);text-decoration:none}
+
+    @media(max-width:640px){
+      .hero h1{font-size:2.1rem}
+      .contact-section{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Gaming &amp; Entertainment</span>
+    <h1>Gaming Hub</h1>
+    <p class="tagline">Game On</p>
+    
+    <ul class="hero-contact">
+      
+      <li><a href="mailto:prepreater1@gmail.com">prepreater1@gmail.com</a></li>
+      <li>+91-7357404369</li>
+      
+      
+    </ul>
+    
+  </div>
+</div>
+
+<!-- ── HIGHLIGHTS ── -->
+
+<div class="highlights">
+  <div class="highlights-inner">
+    
+    <div class="highlight-item">
+      <div class="highlight-stat">20+</div>
+      <div class="highlight-label">Gaming Stations</div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-stat">3+</div>
+      <div class="highlight-label">Consoles</div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-stat">2+</div>
+      <div class="highlight-label">VR Setups</div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-stat">2+</div>
+      <div class="highlight-label">Board Game Tables</div>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="page">
+
+  <!-- ABOUT -->
+  
+  <section>
+    <h2 class="sec-title">About</h2>
+    <div class="about-box">Gaming Hub is a premium gaming destination that offers an immersive and high-tech environment for esports enthusiasts, casual gamers, and competitive players. With state-of-the-art gaming PCs, consoles, board games, and virtual reality gaming, we aim to build a thriving community while generating revenue through multiple channels. Our goal is to provide a seamless gaming experience, foster a sense of community, and become the go-to hub for gamers in the region.</div>
+  </section>
+  
+
+  <!-- SERVICES -->
+  
+  <section>
+    <h2 class="sec-title">What We Do</h2>
+    <div class="services-grid">
+      
+      <div class="service-card">
+        <span class="service-icon">🖥️</span>
+        <div class="service-name">Gaming Stations</div>
+        <div class="service-desc">High-performance gaming PCs with latest GPUs and high-refresh-rate monitors, consoles for casual and competitive gaming, and VR gaming setup for an immersive experience. Our gaming stations are designed to provide a seamless and engaging experience for gamers of all levels.</div>
+      </div>
+      
+      <div class="service-card">
+        <span class="service-icon">🎲</span>
+        <div class="service-name">Board Games</div>
+        <div class="service-desc">A curated selection of board games for interactive sessions, suitable for all age groups. Our board game tables are designed to provide a fun and social experience for gamers and non-gamers alike.</div>
+      </div>
+      
+      <div class="service-card">
+        <span class="service-icon">🏆</span>
+        <div class="service-name">Tournaments &amp; Events</div>
+        <div class="service-desc">Regular esports tournaments and events to attract gaming communities and sponsors, with a focus on creating a competitive and engaging atmosphere. Our tournaments and events are designed to bring gamers together and provide a platform for them to showcase their skills.</div>
+      </div>
+      
+      <div class="service-card">
+        <span class="service-icon">👥</span>
+        <div class="service-name">Membership Plans</div>
+        <div class="service-desc">Exclusive membership plans with benefits and discounts for frequent gamers, including priority access to gaming stations, special perks, and rewards. Our membership plans are designed to provide a premium experience for our loyal customers and to foster a sense of community among our members.</div>
+      </div>
+      
+      <div class="service-card">
+        <span class="service-icon">🍔</span>
+        <div class="service-name">Food &amp; Beverage</div>
+        <div class="service-desc">A snack and beverage counter with quick bites and energy drinks, designed to fuel gamers&#39; sessions and provide a convenient and comfortable experience.</div>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <!-- TEAM -->
+  
+  <section>
+    <h2 class="sec-title">Our Team</h2>
+    <div class="team-grid">
+      
+      <div class="team-card">
+        <div class="team-avatar">FA</div>
+        <div>
+          <div class="team-name">Faiz Shaikh</div>
+          <div class="team-role">Founder</div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <!-- CONTACT -->
+  
+  <div class="contact-section">
+    <div class="contact-cta">
+      <h2>Let's work together</h2>
+      <p>Reach out and we'll get back to you soon.</p>
+    </div>
+    <ul class="contact-details">
+      <li>✉ <a href="mailto:prepreater1@gmail.com">prepreater1@gmail.com</a></li>
+      <li>☏ +91-7357404369</li>
+      
+      
+      
+      
+    </ul>
+  </div>
+  
+
+</div>
+
+<footer>
+  Built with <a href="https://plasmacat420.github.io/pagedIn/" target="_blank" rel="noopener">PagedIn</a>
+</footer>
+
+</body>
+</html>
